@@ -1,4 +1,4 @@
-FROM node:22-alpine AS dependencies
+FROM node:22-alpine3.24 AS dependencies
 
 WORKDIR /app
 
@@ -6,7 +6,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
 
-FROM node:22-alpine AS runtime
+FROM node:22-alpine3.24 AS runtime
 
 RUN apk upgrade --no-cache
 
